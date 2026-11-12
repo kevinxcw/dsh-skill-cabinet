@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Skills studio">
+  <rect width="64" height="64" rx="15" fill="#4c4bd4"/>
+  <rect x="14" y="17" width="28" height="34" rx="5" fill="none" stroke="#ffffff" stroke-width="3.2" opacity="0.55"/>
+  <rect x="19" y="13" width="28" height="34" rx="5" fill="#4c4bd4" stroke="#ffffff" stroke-width="3.2"/>
+  <path d="M26 23h14M26 30h14M26 37h8" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M46 37l2.1 5.4L53.5 44.5l-5.4 2.1L46 52l-2.1-5.4L38.5 44.5l5.4-2.1z" fill="#ffffff"/>
+</svg>
