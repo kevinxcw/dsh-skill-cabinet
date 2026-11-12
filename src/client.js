@@ -5,6 +5,17 @@ window.__ModuleLoader__.load({
     const ReactDOM = require('react-dom')
     const h = React.createElement
     const { useCallback, useEffect, useMemo, useRef, useState } = React
+    const clientPrimitives = (() => {
+      try {
+        return require('@deepseek-ai/dsh-client-ui-primitives')
+      } catch {
+        return null
+      }
+    })()
+    const MarkdownText =
+      clientPrimitives !== null && clientPrimitives.MarkdownText
+        ? clientPrimitives.MarkdownText
+        : null
 
     const NS = 'skill-studio'
     const PANEL_ID = 'skill-studio'
@@ -49,6 +60,18 @@ window.__ModuleLoader__.load({
         'field.content': 'Content',
         'field.nameHint': '名称即目录名，使用 kebab-case。',
         'field.contentHint': '只编辑正文；保存时与 frontmatter 合并。',
+        'view.label': '正文视图',
+        'view.edit': '编辑',
+        'view.source': '源码',
+        'view.preview': '预览',
+        'view.unsupported': '当前 DSH 版本不支持 Markdown 预览',
+        'view.empty': '还没有正文',
+        'md.copy': '复制',
+        'md.copied': '已复制',
+        'md.code': '代码',
+        'md.wrap': '自动换行',
+        'md.unwrap': '取消自动换行',
+        'md.footnotes': '脚注',
         'readonly.title': '这个 skill 由插件提供',
         'readonly.body': '升级插件时会覆盖它。需要修改时，先复制为自建。',
         'readonly.copy': '复制为自建',
@@ -148,6 +171,18 @@ window.__ModuleLoader__.load({
         'field.content': 'Content',
         'field.nameHint': 'The name is the directory name; use kebab-case.',
         'field.contentHint': 'Edit the body only; the frontmatter is merged on save.',
+        'view.label': 'Content view',
+        'view.edit': 'Edit',
+        'view.source': 'Source',
+        'view.preview': 'Preview',
+        'view.unsupported': 'Markdown preview is unavailable in this DSH version',
+        'view.empty': 'No content yet',
+        'md.copy': 'Copy',
+        'md.copied': 'Copied',
+        'md.code': 'Code',
+        'md.wrap': 'Wrap',
+        'md.unwrap': 'Unwrap',
+        'md.footnotes': 'Footnotes',
         'readonly.title': 'This skill comes from a plugin',
         'readonly.body': 'A plugin upgrade overwrites it. Copy it to a self-built skill before editing.',
         'readonly.copy': 'Copy as self-built',
@@ -333,13 +368,24 @@ window.__ModuleLoader__.load({
 .sks-field-grow .sks-label-row { flex: none; }
 .sks-field:last-child { margin-bottom: 0; }
 .sks-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+.sks-label-row.has-extra { align-items: center; }
+.sks-label-side { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; flex-wrap: wrap; }
 .sks-label { color: var(--sks-muted); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
 .sks-hint { color: var(--sks-muted); font-size: 10.5px; line-height: 15px; }
+.sks-view-switch { position: relative; display: inline-flex; align-items: center; align-self: center; flex: none; width: 104px; padding: 2px; border: 1px solid var(--sks-border); border-radius: 999px; background: var(--sks-surface-2); }
+.sks-view-thumb { position: absolute; top: 2px; left: 2px; width: calc(50% - 2px); height: calc(100% - 4px); border-radius: 999px; background: var(--sks-surface); box-shadow: 0 1px 2px rgba(0,0,0,.12); pointer-events: none; transition: transform .16s ease; }
+.sks-view-switch.is-preview .sks-view-thumb { transform: translateX(100%); }
+.sks-view-switch button { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; height: 18px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--sks-muted); font: inherit; font-size: 10.5px; font-weight: 550; line-height: 18px; cursor: pointer; }
+.sks-view-switch button[aria-pressed="true"] { color: var(--sks-text); font-weight: 600; }
+.sks-view-switch button:hover { color: var(--sks-text); }
+.sks-view-switch button:focus-visible { outline: 2px solid var(--sks-accent); outline-offset: 1px; }
 .sks-input, .sks-textarea { width: 100%; border: 1px solid var(--sks-border); border-radius: 8px; background: var(--sks-surface); color: var(--sks-text); font: inherit; font-size: 12.5px; line-height: 19px; padding: 8px 10px; outline: none; }
 .sks-input:focus, .sks-textarea:focus { border-color: var(--sks-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--sks-accent) 14%, transparent); }
 .sks-input[readonly], .sks-textarea[readonly] { color: var(--sks-muted); background: var(--sks-surface-2); }
 .sks-textarea { resize: vertical; min-height: 64px; }
 .sks-content-input { flex: 1 1 auto; min-height: 320px; resize: none; font-family: var(--sks-mono); font-size: 12px; line-height: 19px; tab-size: 2; white-space: pre; }
+.sks-content-preview { flex: 1 1 auto; min-height: 320px; overflow: auto; padding: 14px 16px; border: 1px solid var(--sks-border); border-radius: 8px; background: var(--sks-surface); scrollbar-width: thin; }
+.sks-content-preview-empty { display: flex; align-items: center; justify-content: center; color: var(--sks-muted); font-size: 12px; }
 .sks-readonly { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 15px; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--sks-warn) 35%, var(--sks-border)); border-radius: 8px; background: color-mix(in srgb, var(--sks-warn) 7%, transparent); }
 .sks-readonly strong { display: block; margin-bottom: 2px; font-size: 12px; color: var(--sks-text); }
 .sks-readonly p { margin: 0; color: var(--sks-muted); font-size: 11.5px; line-height: 17px; }
@@ -376,7 +422,7 @@ window.__ModuleLoader__.load({
 .sks-toast-ok { border-color: color-mix(in srgb, var(--sks-success) 40%, var(--sks-border)); }
 .sks-toast-err { border-color: color-mix(in srgb, var(--sks-error) 45%, var(--sks-border)); color: var(--sks-error); }
 .sks-toast-info { border-color: var(--sks-border-strong); }
-.sks-btn:focus-visible, .sks-icon-btn:focus-visible, .sks-skill-row:focus-visible, .sks-group-head:focus-visible, .sks-input:focus-visible, .sks-textarea:focus-visible, .sks-splitter:focus-visible { outline: 2px solid var(--sks-accent); outline-offset: 1px; }
+.sks-btn:focus-visible, .sks-icon-btn:focus-visible, .sks-skill-row:focus-visible, .sks-group-head:focus-visible, .sks-input:focus-visible, .sks-textarea:focus-visible, .sks-content-preview:focus-visible, .sks-splitter:focus-visible { outline: 2px solid var(--sks-accent); outline-offset: 1px; }
 @media (max-width: 860px) {
   .sks-header { padding: 16px 18px 12px; }
   .sks-head-top { flex-direction: column; align-items: stretch; gap: 11px; }
@@ -393,6 +439,7 @@ window.__ModuleLoader__.load({
 @media (prefers-reduced-motion: reduce) {
   .sks-skeleton-row { animation: none; }
   .sks-chevron { transition: none; }
+  .sks-view-thumb { transition: none; }
 }
 `
 
@@ -896,15 +943,99 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function Field({ label, hint, children, grow }) {
+    function buildMarkdownLabels(t) {
+      return {
+        code: {
+          copyLabel: t('md.copy'),
+          copiedLabel: t('md.copied'),
+          toolbarLabels: {
+            codeLabel: t('md.code'),
+            wrapLabel: t('md.wrap'),
+            unwrapLabel: t('md.unwrap'),
+          },
+        },
+        footnotes: t('md.footnotes'),
+      }
+    }
+
+    function MarkdownPreview({ t, text }) {
+      const labels = useMemo(() => buildMarkdownLabels(t), [t])
+      const source = typeof text === 'string' ? text : ''
+      if (MarkdownText === null) {
+        return h(
+          'div',
+          { className: 'sks-content-preview sks-content-preview-empty' },
+          t('view.unsupported'),
+        )
+      }
+      if (source.trim() === '') {
+        return h(
+          'div',
+          { className: 'sks-content-preview sks-content-preview-empty' },
+          t('view.empty'),
+        )
+      }
+      return h(
+        'div',
+        {
+          className: 'sks-content-preview',
+          tabIndex: 0,
+          role: 'region',
+          'aria-label': t('view.preview'),
+        },
+        h(MarkdownText, { text: source, labels }),
+      )
+    }
+
+    function ViewSwitch({ t, value, onChange, readOnly }) {
+      const preview = value === 'preview'
+      return h(
+        'div',
+        {
+          className: `sks-view-switch${preview ? ' is-preview' : ''}`,
+          role: 'group',
+          'aria-label': t('view.label'),
+        },
+        h('span', { className: 'sks-view-thumb', 'aria-hidden': 'true' }),
+        h(
+          'button',
+          {
+            type: 'button',
+            'aria-pressed': !preview,
+            onClick: () => onChange('edit'),
+          },
+          t(readOnly === true ? 'view.source' : 'view.edit'),
+        ),
+        h(
+          'button',
+          {
+            type: 'button',
+            'aria-pressed': preview,
+            onClick: () => onChange('preview'),
+          },
+          t('view.preview'),
+        ),
+      )
+    }
+
+    function Field({ label, hint, children, grow, extra }) {
+      const side =
+        hint === undefined && extra === undefined
+          ? null
+          : h(
+              'div',
+              { className: 'sks-label-side' },
+              hint === undefined ? null : h('span', { className: 'sks-hint' }, hint),
+              extra === undefined ? null : extra,
+            )
       return h(
         'div',
         { className: `sks-field${grow === true ? ' sks-field-grow' : ''}` },
         h(
           'div',
-          { className: 'sks-label-row' },
+          { className: `sks-label-row${extra === undefined ? '' : ' has-extra'}` },
           h('label', { className: 'sks-label' }, label),
-          hint === undefined ? null : h('span', { className: 'sks-hint' }, hint),
+          side,
         ),
         children,
       )
@@ -975,11 +1106,13 @@ window.__ModuleLoader__.load({
       const [saving, setSaving] = useState(false)
       const [openingDocument, setOpeningDocument] = useState(false)
       const [openingExternal, setOpeningExternal] = useState(false)
+      const [contentView, setContentView] = useState('edit')
       const searchRef = useRef(null)
       const contentRef = useRef(null)
       const splitRef = useRef(null)
       const dirtyRef = useRef(false)
       const selectedProjectRef = useRef(selectedProjectId)
+      const viewSkillIdRef = useRef('')
 
       const dirty = useMemo(() => {
         if (draft === null || original === null) return false
@@ -1028,6 +1161,8 @@ window.__ModuleLoader__.load({
           setDraft(null)
           setOriginal(null)
           setDetailError('')
+          viewSkillIdRef.current = ''
+          setContentView('edit')
         }
         if (pendingProjectId !== null) apply(pendingProjectId)
         return subscribeProject(apply)
@@ -1141,6 +1276,12 @@ window.__ModuleLoader__.load({
             setDetail(skill)
             setDraft(nextDraft)
             setOriginal(nextDraft)
+            if (viewSkillIdRef.current !== skill.id) {
+              viewSkillIdRef.current = skill.id
+              setContentView(
+                skill.readonly === true && MarkdownText !== null ? 'preview' : 'edit',
+              )
+            }
           } catch (error) {
             setDetailError(error.message)
           } finally {
@@ -1163,6 +1304,8 @@ window.__ModuleLoader__.load({
         setDraft(null)
         setOriginal(null)
         setDetailError('')
+        viewSkillIdRef.current = ''
+        setContentView('edit')
         setModal(null)
       }, [])
 
@@ -1274,6 +1417,7 @@ window.__ModuleLoader__.load({
           setDraft(nextDraft)
           setOriginal(nextDraft)
           setSelectedId(nextDetail.id)
+          viewSkillIdRef.current = nextDetail.id
           setModal(null)
           setToast({ kind: 'ok', text: t('toast.saved') })
           try {
@@ -1866,19 +2010,34 @@ window.__ModuleLoader__.load({
                         ),
                         h(
                           Field,
-                          { label: t('field.content'), hint: t('field.contentHint'), grow: true },
-                          h('textarea', {
-                            className: 'sks-textarea sks-content-input',
-                            value: draft.content,
-                            readOnly: detail.readonly === true,
-                            onChange: (event) =>
-                              setDraft((current) =>
-                                current === null
-                                  ? current
-                                  : { ...current, content: event.target.value },
-                              ),
-                            spellCheck: false,
-                          }),
+                          {
+                            label: t('field.content'),
+                            hint: t('field.contentHint'),
+                            grow: true,
+                            extra:
+                              MarkdownText === null
+                                ? undefined
+                                : h(ViewSwitch, {
+                                    t,
+                                    value: contentView,
+                                    onChange: setContentView,
+                                    readOnly: detail.readonly === true,
+                                  }),
+                          },
+                          contentView === 'preview' && MarkdownText !== null
+                            ? h(MarkdownPreview, { t, text: draft.content })
+                            : h('textarea', {
+                                className: 'sks-textarea sks-content-input',
+                                value: draft.content,
+                                readOnly: detail.readonly === true,
+                                onChange: (event) =>
+                                  setDraft((current) =>
+                                    current === null
+                                      ? current
+                                      : { ...current, content: event.target.value },
+                                  ),
+                                spellCheck: false,
+                              }),
                         ),
                       ),
                       h(
@@ -2149,6 +2308,7 @@ window.__ModuleLoader__.load({
       const [name, setName] = useState('')
       const [description, setDescription] = useState('')
       const [content, setContent] = useState('')
+      const [contentView, setContentView] = useState('edit')
       const [location, setLocation] = useState(
         defaultProjectId === '' ? 'global' : `project:${defaultProjectId}`,
       )
@@ -2232,14 +2392,26 @@ window.__ModuleLoader__.load({
           ),
           h(
             Field,
-            { label: t('create.content') },
-            h('textarea', {
-              className: 'sks-textarea sks-content-input',
-              value: content,
-              onChange: (event) => setContent(event.target.value),
-              placeholder: '# Instructions\n\n...',
-              spellCheck: false,
-            }),
+            {
+              label: t('create.content'),
+              extra:
+                MarkdownText === null
+                  ? undefined
+                  : h(ViewSwitch, {
+                      t,
+                      value: contentView,
+                      onChange: setContentView,
+                    }),
+            },
+            contentView === 'preview' && MarkdownText !== null
+              ? h(MarkdownPreview, { t, text: content })
+              : h('textarea', {
+                  className: 'sks-textarea sks-content-input',
+                  value: content,
+                  onChange: (event) => setContent(event.target.value),
+                  placeholder: '# Instructions\n\n...',
+                  spellCheck: false,
+                }),
           ),
           h(
             Field,
