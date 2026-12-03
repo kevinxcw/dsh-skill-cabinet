@@ -44,7 +44,7 @@ DSH 的 skill 分散在项目目录、用户目录、插件包和运行时注册
 
 ### 先决条件
 
-- DeepSeek Harness `0.2.2-rc.1`
+- DeepSeek Harness `0.2.2-rc.5`
 - 插件目录：`plugins/dsh-skill-studio`
 - 推荐在 Desktop profile 或独立的 web profile 中试用
 
@@ -142,10 +142,10 @@ dsh plugin --profile <profile> add link:<path-to-this-package>
 
 | 项目 | 值 |
 | --- | --- |
-| DSH | `0.2.2-rc.1`（`engines.dsh`） |
+| DSH | `0.2.2-rc.5`（`engines.dsh`） |
 | Host + Client | 两者都有 |
 | Client 平台 | `web` |
-| 已验证环境 | macOS Desktop，DSH `0.2.2-rc.1` |
+| 已验证环境 | macOS Desktop，DSH `0.2.2-rc.5` |
 | Cordis peer | `~4.1.0` |
 
 Host 改动需要重启 DSH；Client 改动通常刷新页面或等 HMR。升级 DSH 后要同步修改 `engines.dsh` 和 peer 依赖。
@@ -155,6 +155,7 @@ Host 改动需要重启 DSH；Client 改动通常刷新页面或等 HMR。升级
 | 症状 | 原因 | 修复 |
 | --- | --- | --- |
 | 左侧栏没有 Skills | 插件未安装、被禁用，或 Client 没刷新 | 在 web profile 里用 `dsh --profile <profile> --dump-config` 确认行；Desktop profile 由 Electron 独占，改看插件列表或 `<profile>/package.json`。刷新页面或重启 |
+| DSH 升级后入口消失 | `engines.dsh` 与运行时版本不一致，profile 启动时会跳过整个 bundle（插件管理器里会显示 incompatible-version） | 把 `engines.dsh` 改成 `dsh --version` 的精确版本，重新构建后在插件管理里关闭再启用该 bundle，或重启 DSH |
 | 页面能开但列表为空 | 该 profile 没有 skill provider，或目录不存在 | 在项目里创建 `.dsh/skills/<name>/SKILL.md`，刷新 |
 | 项目选择器里没有某个项目 | 项目未注册为 DSH workspace | 先在 DSH 里打开一次该目录 |
 | 工作区 ⋯ 菜单没有 Skills | 当前组合没有挂载 context menu 服务，或 Client 未刷新 | 确认 profile 包含 `@deepseek-ai/dsh-client-ui-context-menu`；刷新页面 |

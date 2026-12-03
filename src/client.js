@@ -879,6 +879,10 @@ window.__ModuleLoader__.load({
           'div',
           {
             className: 'sks-theme sks-modal-overlay',
+            // DSH 0.2.2-rc.1+ only auto-excludes controls inside marked drag
+            // rows. This full-page modal covers the header, so declare its own
+            // no-drag region to keep clicks from dragging the Desktop window.
+            'data-window-drag-exclude': true,
             onMouseDown: (event) => {
               if (event.target === event.currentTarget) onClose()
             },

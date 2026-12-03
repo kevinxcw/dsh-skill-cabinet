@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A first-class Skills page for DeepSeek Harness: browse project, global, and plugin-provided skills by source, filter to one project's effective catalog, and create or edit self-built skills.",
   "license": "MIT",
   "keywords": [
@@ -29,7 +29,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "0.2.2-rc.1"
+    "dsh": "0.2.2-rc.5"
   },
   "dsh": {
     "manifestVersion": 1,
