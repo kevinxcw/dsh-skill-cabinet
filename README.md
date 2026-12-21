@@ -1,12 +1,14 @@
-# dsh-skill-studio
+# dsh-skill-cabinet
 
 给 DeepSeek Harness 加一个真正的 **Skills 管理页**：按全局、插件、项目三种来源浏览 skill，切到某个项目查看它实际可用的 skill，并直接创建或编辑自建 skill。
+
+npm：[`dsh-skill-cabinet`](https://www.npmjs.com/package/dsh-skill-cabinet) · GitHub：[kevinxcw/dsh-skill-cabinet](https://github.com/kevinxcw/dsh-skill-cabinet)
 
 ## 为什么需要它
 
 DSH 的 skill 分散在项目目录、用户目录、插件包和运行时注册表里。平时要么记路径，要么用 `/` 菜单逐个试；想知道“这个项目到底能用哪些 skill”，没有一个总览。
 
-`dsh-skill-studio` 把这些来源收进一个整页界面：列表负责找，右侧负责改，保存前确认写入哪个文件。官方和插件 skill 只读，避免升级时被覆盖。
+`dsh-skill-cabinet` 把这些来源收进一个整页界面：列表负责找，右侧负责改，保存前确认写入哪个文件。官方和插件 skill 只读，避免升级时被覆盖。
 
 ## 你会得到什么
 
@@ -44,11 +46,17 @@ DSH 的 skill 分散在项目目录、用户目录、插件包和运行时注册
 
 ### 先决条件
 
-- DeepSeek Harness `0.2.2-rc.5`
-- 插件目录：`plugins/dsh-skill-studio`
+- DeepSeek Harness `0.3.0-rc.4`
+- 插件目录：`plugins/dsh-skill-cabinet`
 - 推荐在 Desktop profile 或独立的 web profile 中试用
 
 ### 安装
+
+从 npm 安装：
+
+```sh
+dsh plugin --profile <profile> add dsh-skill-cabinet
+```
 
 从本地目录安装（开发时使用 `link:`）：
 
@@ -56,7 +64,7 @@ DSH 的 skill 分散在项目目录、用户目录、插件包和运行时注册
 dsh plugin --profile <profile> add link:<path-to-this-package>
 ```
 
-例如插件就在工作区的 `plugins/dsh-skill-studio`，把 `<path-to-this-package>` 换成它的绝对路径。如果 `dsh` 不在 PATH，在 macOS Desktop 上可以使用应用自带的 CLI：
+例如插件就在工作区的 `plugins/dsh-skill-cabinet`，把 `<path-to-this-package>` 换成它的绝对路径。如果 `dsh` 不在 PATH，在 macOS Desktop 上可以使用应用自带的 CLI：
 
 ```sh
 "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh" \
@@ -132,8 +140,8 @@ dsh plugin --profile <profile> add link:<path-to-this-package>
 
 ```yaml
 - insert:
-    - id: dsh-skill-studio
-      name: dsh-skill-studio
+    - id: dsh-skill-cabinet
+      name: dsh-skill-cabinet
 ```
 
 如果按 `id` 覆盖这一行，注意 patch 会整行替换，不会深合并。
@@ -142,13 +150,15 @@ dsh plugin --profile <profile> add link:<path-to-this-package>
 
 | 项目 | 值 |
 | --- | --- |
-| DSH | `0.2.2-rc.5`（`engines.dsh`） |
+| DSH | `0.3.0-rc.4`（`engines.dsh`） |
 | Host + Client | 两者都有 |
 | Client 平台 | `web` |
-| 已验证环境 | macOS Desktop，DSH `0.2.2-rc.5` |
-| Cordis peer | `~4.1.0` |
+| 已验证环境 | macOS Desktop，DSH `0.3.0-rc.4` |
+| Cordis peer | `~4.2.1` |
 
 Host 改动需要重启 DSH；Client 改动通常刷新页面或等 HMR。升级 DSH 后要同步修改 `engines.dsh` 和 peer 依赖。
+
+DSH `0.2.3-alpha.2` 起 React 升到 19，`ui-primitives`、`ui-slots`、`ui-dockkit` 变成 `immediately: true` 的动态插件包。插件优先 `require('@deepseek-ai/dsh-client-ui-primitives/client')`，旧版本回退到包根，两种写法在浏览器里都由同一个基线模块作答。
 
 ## 排错
 
@@ -169,7 +179,7 @@ Host 改动需要重启 DSH；Client 改动通常刷新页面或等 HMR。升级
 ## 开发
 
 ```sh
-cd plugins/dsh-skill-studio
+cd plugins/dsh-skill-cabinet
 pnpm install
 pnpm run build
 pnpm run typecheck
@@ -178,7 +188,7 @@ node --check src/client.js
 
 构建产物：
 
-- `lib/index.js`：Host 入口，注册 `/api/dsh-skill-studio/*` 路由
+- `lib/index.js`：Host 入口，注册 `/api/dsh-skill-cabinet/*` 路由
 - `lib/client.js`：Client loader bundle，注册侧栏入口、主页面和工作区菜单项
 
 本地安装：

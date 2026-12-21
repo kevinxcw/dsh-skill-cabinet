@@ -1,8 +1,17 @@
 {
-  "name": "dsh-skill-studio",
-  "version": "0.1.1",
+  "name": "dsh-skill-cabinet",
+  "version": "0.1.4",
   "description": "A first-class Skills page for DeepSeek Harness: browse project, global, and plugin-provided skills by source, filter to one project's effective catalog, and create or edit self-built skills.",
   "license": "MIT",
+  "author": "kevinxcw <35295993+kevinxcw@users.noreply.github.com> (https://github.com/kevinxcw)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kevinxcw/dsh-skill-cabinet.git"
+  },
+  "homepage": "https://github.com/kevinxcw/dsh-skill-cabinet#readme",
+  "bugs": {
+    "url": "https://github.com/kevinxcw/dsh-skill-cabinet/issues"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -29,7 +38,7 @@
     "LICENSE"
   ],
   "engines": {
-    "dsh": "0.2.2-rc.5"
+    "dsh": "0.3.0-rc.4"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -53,10 +62,10 @@
     "prepare": "tsc -p tsconfig.json && node scripts/copy-client.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0"
+    "@deepseek-ai/cordis": "~4.2.1"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
+    "@deepseek-ai/cordis": "~4.2.1",
     "@types/node": "^22.20.5",
     "typescript": "^5.7.2"
   }

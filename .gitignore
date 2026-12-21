@@ -1,5 +1,8 @@
 node_modules/
 lib/
+# pnpm 11 writes this local allowlist when the freshness gate would otherwise
+# block a pinned @deepseek-ai version; it is tool state, not package content.
+pnpm-workspace.yaml
 *.tgz
 .env
 .DS_Store

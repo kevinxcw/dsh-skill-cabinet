@@ -25,7 +25,7 @@ import {
 import type { Context } from '@deepseek-ai/cordis'
 
 /** Stable Loader identity; must equal the package name the Client bundle uses. */
-export const name = 'dsh-skill-studio'
+export const name = 'dsh-skill-cabinet'
 
 /** The Host services this plugin cannot work without. */
 export const inject = ['skills', 'workspaceRegistry', 'webServer']
@@ -1265,29 +1265,29 @@ export function apply(ctx: Context): void {
     })
   }
 
-  registerResource('/api/dsh-skill-studio/catalog', (request) => {
+  registerResource('/api/dsh-skill-cabinet/catalog', (request) => {
     if (request.method !== 'GET') return Promise.resolve(fail(405, 'method', '只支持 GET'))
     return handleCatalog(context).catch((error) =>
       fail(500, 'catalog-failed', error instanceof Error ? error.message : String(error)),
     )
   })
 
-  registerResource('/api/dsh-skill-studio/read', (request) => {
+  registerResource('/api/dsh-skill-cabinet/read', (request) => {
     if (request.method !== 'GET') return Promise.resolve(fail(405, 'method', '只支持 GET'))
     return handleRead(request, context).catch((error) =>
       fail(500, 'read-failed', error instanceof Error ? error.message : String(error)),
     )
   })
 
-  registerResource('/api/dsh-skill-studio/raw', (request) => {
+  registerResource('/api/dsh-skill-cabinet/raw', (request) => {
     if (request.method !== 'GET') return Promise.resolve(fail(405, 'method', '只支持 GET'))
     return handleRaw(request, context).catch((error) =>
       fail(500, 'read-failed', error instanceof Error ? error.message : String(error)),
     )
   })
 
-  post('/api/dsh-skill-studio/save', handleSave, 'save-failed')
-  post('/api/dsh-skill-studio/open', handleOpenFile, 'open-failed')
-  post('/api/dsh-skill-studio/create', handleCreate, 'create-failed')
-  post('/api/dsh-skill-studio/copy', handleCopy, 'copy-failed')
+  post('/api/dsh-skill-cabinet/save', handleSave, 'save-failed')
+  post('/api/dsh-skill-cabinet/open', handleOpenFile, 'open-failed')
+  post('/api/dsh-skill-cabinet/create', handleCreate, 'create-failed')
+  post('/api/dsh-skill-cabinet/copy', handleCopy, 'copy-failed')
 }

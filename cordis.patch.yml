@@ -1,8 +1,8 @@
-# dsh-skill-studio bundle patch.
+# dsh-skill-cabinet bundle patch.
 #
 # One row: the Host half serves the Skills catalog and file operations, while
 # the Client half contributes the sidebar panel, the main page, and the
 # Workspace row's "Skills" action.
 - insert:
-    - id: dsh-skill-studio
-      name: dsh-skill-studio
+    - id: dsh-skill-cabinet
+      name: dsh-skill-cabinet

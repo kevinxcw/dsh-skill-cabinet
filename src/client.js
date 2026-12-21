@@ -1,27 +1,38 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-skill-studio',
+  id: 'dsh-skill-cabinet',
   factory: (require) => {
     const React = require('react')
     const ReactDOM = require('react-dom')
     const h = React.createElement
     const { useCallback, useEffect, useMemo, useRef, useState } = React
+    // DSH 0.2.3-alpha.2 turned ui-primitives into an `immediately` dynamic
+    // package and made `<package>/client` its recommended specifier. The
+    // package root keeps answering as a compatibility alias, so try the
+    // current spelling first and fall back for older hosts.
     const clientPrimitives = (() => {
-      try {
-        return require('@deepseek-ai/dsh-client-ui-primitives')
-      } catch {
-        return null
+      for (const specifier of [
+        '@deepseek-ai/dsh-client-ui-primitives/client',
+        '@deepseek-ai/dsh-client-ui-primitives',
+      ]) {
+        try {
+          const loaded = require(specifier)
+          if (loaded !== null && loaded !== undefined) return loaded
+        } catch {
+          // Try the next spelling.
+        }
       }
+      return null
     })()
     const MarkdownText =
       clientPrimitives !== null && clientPrimitives.MarkdownText
         ? clientPrimitives.MarkdownText
         : null
 
-    const NS = 'skill-studio'
-    const PANEL_ID = 'skill-studio'
-    const API = '/api/dsh-skill-studio'
-    const LS_COLLAPSED = 'dsh-skill-studio:collapsed'
-    const LS_WIDTH = 'dsh-skill-studio:left-width'
+    const NS = 'skill-cabinet'
+    const PANEL_ID = 'skill-cabinet'
+    const API = '/api/dsh-skill-cabinet'
+    const LS_COLLAPSED = 'dsh-skill-cabinet:collapsed'
+    const LS_WIDTH = 'dsh-skill-cabinet:left-width'
     const DEFAULT_WIDTH = 360
     const MIN_WIDTH = 280
     const MAX_WIDTH = 560
@@ -445,7 +456,7 @@ window.__ModuleLoader__.load({
 
     function installStyles() {
       const tag = document.createElement('style')
-      tag.dataset.plugin = 'dsh-skill-studio'
+      tag.dataset.plugin = 'dsh-skill-cabinet'
       tag.textContent = CSS
       document.head.appendChild(tag)
       return () => tag.remove()
@@ -1056,7 +1067,7 @@ window.__ModuleLoader__.load({
       }
 
       componentDidCatch(error, info) {
-        console.error('[dsh-skill-studio] page crashed', error, info)
+        console.error('[dsh-skill-cabinet] page crashed', error, info)
       }
 
       render() {
@@ -2587,7 +2598,7 @@ window.__ModuleLoader__.load({
         try {
           menuCtx.effect(() =>
             menuCtx.contextMenus.register({
-              id: 'dsh-skill-studio.workspace',
+              id: 'dsh-skill-cabinet.workspace',
               target: 'workspace',
               order: 60,
               resolve: (target) => [
@@ -2603,13 +2614,13 @@ window.__ModuleLoader__.load({
             }),
           )
         } catch (error) {
-          console.warn('[dsh-skill-studio] workspace menu entry unavailable', error)
+          console.warn('[dsh-skill-cabinet] workspace menu entry unavailable', error)
         }
       })
     }
 
     const module = { exports: {} }
-    module.exports.name = 'dsh-skill-studio-client'
+    module.exports.name = 'dsh-skill-cabinet-client'
     module.exports.inject = ['slots', 'locale', 'layout']
     module.exports.apply = apply
     return module.exports
