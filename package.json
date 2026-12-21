@@ -1,9 +1,9 @@
 {
   "name": "dsh-skill-cabinet",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "A first-class Skills page for DeepSeek Harness: browse project, global, and plugin-provided skills by source, filter to one project's effective catalog, and create or edit self-built skills.",
   "license": "MIT",
-  "author": "kevinxcw <35295993+kevinxcw@users.noreply.github.com> (https://github.com/kevinxcw)",
+  "author": "chenweixu <35295993+kevinxcw@users.noreply.github.com> (https://github.com/kevinxcw)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kevinxcw/dsh-skill-cabinet.git"
