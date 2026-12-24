@@ -8,7 +8,7 @@
 
 ## 安装
 
-需要 DeepSeek Harness `0.3.0-rc.4`（与 `engines.dsh` 一致）。其他版本尚未验证。
+需要 DeepSeek Harness `0.3.0-rc.5`。`engines.dsh` 声明为 `^0.3.0-rc.5`，允许同一 0.3 版本线的稳定版，不会自动接受 0.4 的预发布版本。
 
 ```sh
 dsh plugin --profile <profile> add dsh-skill-cabinet
@@ -116,20 +116,20 @@ DSH 的 skill 分散在项目目录、用户目录、插件包和运行时注册
 
 | 项目 | 值 |
 | --- | --- |
-| DSH | `0.3.0-rc.4`（`engines.dsh`） |
+| DSH | `^0.3.0-rc.5`（`engines.dsh`） |
 | 组成 | Host + Client |
 | Client 平台 | `web` |
-| 已验证环境 | macOS Desktop，DSH `0.3.0-rc.4` |
+| 已验证环境 | macOS Desktop，DSH `0.3.0-rc.5` |
 | Cordis peer | `~4.2.1` |
 
-Host 改动需要重启 DSH；Client 改动通常刷新页面或等 HMR。升级 DSH 后，要同步更新 `engines.dsh`、peer 依赖和本表，然后重新构建并验证。
+Host 改动需要重启 DSH；Client 改动通常刷新页面或等 HMR。升级 DSH 后，确认当前版本是否在 `engines.dsh` 范围内、Cordis peer 是否仍匹配，并重新构建验证；跨越不兼容的版本线时先更新本表。
 
 ## 排错
 
 | 症状 | 原因 | 修复 |
 | --- | --- | --- |
 | 左侧栏没有 Skills | 插件未安装、被禁用，或 Client 没有刷新 | 用 `dsh --profile <profile> --dump-config` 确认插件行；在插件管理器启用 bundle；刷新页面或重启 |
-| DSH 升级后入口消失 | `engines.dsh` 与运行时版本不一致，profile 会跳过整个 bundle | 把 `engines.dsh` 改成 `dsh --version` 的精确版本，重新构建后在插件管理里关闭再启用，或重启 DSH |
+| DSH 升级后入口消失 | `engines.dsh` 的 SemVer 范围不包含运行时版本，profile 会跳过整个 bundle | 按新版本更新范围与 peer 依赖，重新构建并验证；在插件管理里关闭再启用，或重启 DSH |
 | 页面能开但列表为空 | 当前 profile 没有 skill provider，或目录不存在 | 在项目里创建 `.dsh/skills/<name>/SKILL.md` 后刷新 |
 | 项目选择器里没有某个项目 | 项目未注册为 DSH workspace | 先在 DSH 里打开一次该目录 |
 | 工作区 ⋯ 菜单没有 Skills | 当前组合没有挂载 context menu 服务，或 Client 没有刷新 | 确认 profile 包含 `@deepseek-ai/dsh-client-ui-context-menu`；刷新页面 |
